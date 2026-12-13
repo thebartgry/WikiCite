@@ -96,7 +96,7 @@
 
   // 2) Extract the first DOI-like pattern anywhere in the text
   // DOI format: starts with 10.<digits>/
-  const m = urlStripped.match(/10\.\d{4,9}\/[^\s"'<>\]\)]+/i);
+  const m = urlStripped.match(/10\.\d{4,9}\/[^\s"'<>\]]+/i);
   if (!m) return "";
 
   // 3) Clean common trailing punctuation
