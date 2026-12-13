@@ -123,13 +123,16 @@
     return "";
   }
 
+  function decodeHTML(text) {
+  const el = document.createElement("textarea");
+  el.innerHTML = text || "";
+  return el.value;
+}
+  
   function cleanWikiMarkup(text) {
   if (!text) return "";
 
-  return String(text)
-    // remove &amp
-    .replace(/&amp;/g, "&")
-    
+  return decodeHTML(text)
     // convert HTML italics to Wikipedia italics
     .replace(/<i>(.*?)<\/i>/gis, " ''$1'' ")
 
@@ -362,7 +365,7 @@ function abbreviateJournal(journal) {
   const titel = cleanWikiMarkup(
   normalizeTitle(pickFirst(msg.title) || "") );
   const refName = refNameFromAuthors(msg.author, titel);
-  const journal = pickFirst(msg["container-title"]) || "";
+  const journal = cleanWikiMarkup(pickFirst(msg["container-title"]) || "");
   const volume = msg.volume || "";
   const issue = msg.issue || "";
   const pages = msg.page || "";
